@@ -1,0 +1,250 @@
+/* Admin portal styling based on the main theme */
+
+body {
+  background: #f3f6ff;
+  color: #1f2937;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  padding: 32px;
+}
+
+.auth-card h1 {
+  margin-bottom: 8px;
+}
+
+.auth-card p {
+  margin-bottom: 24px;
+  color: #58616a;
+}
+
+.auth-card label {
+  display: block;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  margin-top: 6px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+
+.btn-secondary {
+  background: #f3f4f6;
+  color: #1f2937;
+  border: 1px solid #d1d5db;
+}
+
+.message {
+  margin-top: 10px;
+  min-height: 20px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.note {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+}
+
+.admin-header .brand h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.admin-name {
+  display: block;
+  margin-top: 4px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: calc(100vh - 72px);
+}
+
+.admin-sidebar {
+  border-right: 1px solid #e5e7eb;
+  background: #ffffff;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.tab-btn:hover {
+  background: #f3f4f6;
+}
+
+.tab-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #1d4ed8;
+}
+
+.admin-content {
+  padding: 24px;
+  overflow: auto;
+  background: #f8fafc;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06);
+  padding: 18px;
+  margin-bottom: 24px;
+}
+
+.section-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.admin-table th {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.admin-table tbody tr:hover {
+  background: #f3f4f6;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.report-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #eff6ff;
+}
+
+.report-card h3 {
+  margin-top: 0;
+  font-size: 14px;
+  color: #1e40af;
+}
+
+.report-card p {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 8px 0 0;
+}
+
+.report-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.report-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+@media (max-width: 900px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .tab-btn {
+    flex: 1;
+    white-space: nowrap;
+  }
+
+  .section-row {
+    flex-direction: column;
+  }
+}

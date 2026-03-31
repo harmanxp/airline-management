@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login | SkyWings Airlines</title>
+  <link rel="stylesheet" href="../index.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1>Admin Login</h1>
+      <p>Secure access for administrators only.</p>
+
+      <form id="loginForm">
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="admin@skywings.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required placeholder="********" />
+        </label>
+
+        <button type="submit" class="btn-primary">Sign in</button>
+        <div class="message" id="loginMessage" aria-live="polite"></div>
+      </form>
+
+      <p class="note">Use <strong>admin@skywings.com / Admin@123</strong> for demo access.</p>
+    </div>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

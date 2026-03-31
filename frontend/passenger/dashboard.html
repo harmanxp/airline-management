@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passenger Dashboard | SkyWings Airlines</title>
+  <link rel="stylesheet" href="../index.css" />
+  <link rel="stylesheet" href="passenger.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <i class="fa-solid fa-plane"></i>
+      <div>
+        <h2>SkyWings Airlines</h2>
+        <p>Passenger Portal</p>
+      </div>
+    </div>
+    <div class="user-menu">
+      <span id="userName">Loading...</span>
+      <button id="logoutBtn">Logout</button>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <nav class="sidebar">
+      <ul>
+        <li><a href="#search" class="active">Search Flights</a></li>
+        <li><a href="#bookings">My Bookings</a></li>
+        <li><a href="#payments">Payment History</a></li>
+        <li><a href="#profile">Profile</a></li>
+        <li><a href="#history">Travel History</a></li>
+        <li><a href="#feedback">Feedback</a></li>
+        <li><a href="#faqs">FAQs</a></li>
+      </ul>
+    </nav>
+
+    <div class="content">
+      <section id="search" class="section active">
+        <h1>Search Flights</h1>
+        <form id="searchForm">
+          <div class="form-row">
+            <label>
+              Origin
+              <input type="text" name="origin" placeholder="e.g., New York" />
+            </label>
+            <label>
+              Destination
+              <input type="text" name="destination" placeholder="e.g., London" />
+            </label>
+            <label>
+              Date
+              <input type="date" name="date" />
+            </label>
+            <button type="submit" class="btn-primary">Search</button>
+          </div>
+        </form>
+        <div id="flightsList"></div>
+      </section>
+
+      <section id="bookings" class="section">
+        <h1>My Bookings</h1>
+        <div id="bookingsList"></div>
+      </section>
+
+      <section id="payments" class="section">
+        <h1>Payment History</h1>
+        <div id="paymentsList"></div>
+      </section>
+
+      <section id="profile" class="section">
+        <h1>Profile</h1>
+        <form id="profileForm">
+          <label>
+            Name
+            <input type="text" name="name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" required />
+          </label>
+          <button type="submit" class="btn-primary">Update</button>
+          <div class="message" id="profileMessage"></div>
+        </form>
+      </section>
+
+      <section id="history" class="section">
+        <h1>Travel History</h1>
+        <div id="historyList"></div>
+      </section>
+
+      <section id="feedback" class="section">
+        <h1>Feedback</h1>
+        <form id="feedbackForm">
+          <label>
+            Subject
+            <input type="text" name="subject" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" required></textarea>
+          </label>
+          <label>
+            Rating (1-5)
+            <input type="number" name="rating" min="1" max="5" />
+          </label>
+          <button type="submit" class="btn-primary">Submit</button>
+          <div class="message" id="feedbackMessage"></div>
+        </form>
+        <div id="feedbackList"></div>
+      </section>
+
+      <section id="faqs" class="section">
+        <h1>Frequently Asked Questions</h1>
+        <div id="faqsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modals -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Book Flight</h2>
+      <form id="bookingForm">
+        <input type="hidden" name="flightId" />
+        <label>
+          Seat Number (optional)
+          <input type="text" name="seatNumber" placeholder="e.g., 12A" />
+        </label>
+        <button type="submit" class="btn-primary">Proceed to Payment</button>
+        <div class="message" id="bookingMessage"></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="modal">
+    <div class="modal-content large">
+      <span class="close">&times;</span>
+      <h2>Complete Payment</h2>
+      <div id="paymentContent">
+        <div class="payment-methods">
+          <button class="payment-method active" data-method="upi">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            UPI
+          </button>
+          <button class="payment-method" data-method="card">
+            <i class="fa-solid fa-credit-card"></i>
+            Card
+          </button>
+          <button class="payment-method" data-method="netbanking">
+            <i class="fa-solid fa-building-columns"></i>
+            Net Banking
+          </button>
+          <button class="payment-method" data-method="wallet">
+            <i class="fa-solid fa-wallet"></i>
+            Wallet
+          </button>
+        </div>
+
+        <div id="paymentForms">
+          <!-- UPI Form -->
+          <div class="payment-form active" data-method="upi">
+            <h3>UPI Payment</h3>
+            <div class="upi-options">
+              <button class="upi-app" data-app="gpay">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Google_Pay_Logo.svg/512px-Google_Pay_Logo.svg.png" alt="Google Pay" />
+                Google Pay
+              </button>
+              <button class="upi-app" data-app="phonepe">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/PhonePe_logo.svg/512px-PhonePe_logo.svg.png" alt="PhonePe" />
+                PhonePe
+              </button>
+              <button class="upi-app" data-app="paytm">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28standalone%29.svg/512px-Paytm_Logo_%28standalone%29.svg.png" alt="Paytm" />
+                Paytm
+              </button>
+              <button class="upi-app" data-app="other">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                Other UPI
+              </button>
+            </div>
+            <div id="upiQRContainer" style="display: none;">
+              <div id="upiQRCode"></div>
+              <p>Scan QR code with your UPI app</p>
+              <p id="upiAmount"></p>
+            </div>
+            <div id="upiIdContainer">
+              <label>
+                UPI ID
+                <input type="text" id="upiId" placeholder="yourname@upi" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Card Form -->
+          <div class="payment-form" data-method="card">
+            <h3>Card Payment</h3>
+            <label>
+              Card Number
+              <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+            </label>
+            <div class="card-row">
+              <label>
+                Expiry Date
+                <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5" />
+              </label>
+              <label>
+                CVV
+                <input type="text" id="cardCvv" placeholder="123" maxlength="4" />
+              </label>
+            </div>
+            <label>
+              Cardholder Name
+              <input type="text" id="cardName" placeholder="John Doe" />
+            </label>
+          </div>
+
+          <!-- Net Banking Form -->
+          <div class="payment-form" data-method="netbanking">
+            <h3>Net Banking</h3>
+            <label>
+              Select Bank
+              <select id="bankSelect">
+                <option value="">Choose your bank</option>
+                <option value="sbi">State Bank of India</option>
+                <option value="hdfc">HDFC Bank</option>
+                <option value="icici">ICICI Bank</option>
+                <option value="axis">Axis Bank</option>
+                <option value="pnb">Punjab National Bank</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Wallet Form -->
+          <div class="payment-form" data-method="wallet">
+            <h3>Digital Wallet</h3>
+            <label>
+              Select Wallet
+              <select id="walletSelect">
+                <option value="">Choose wallet</option>
+                <option value="amazonpay">Amazon Pay</option>
+                <option value="mobikwik">MobiKwik</option>
+                <option value="freecharge">FreeCharge</option>
+                <option value=" Ola Money">Ola Money</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="payment-summary">
+          <div class="summary-row">
+            <span>Amount:</span>
+            <span id="paymentAmount">$0</span>
+          </div>
+        </div>
+
+        <button id="payButton" class="btn-primary">Pay Now</button>
+        <div class="message" id="paymentMessage"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="passenger.js"></script>
+</body>
+</html>

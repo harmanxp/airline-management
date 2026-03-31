@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passenger Register | SkyWings Airlines</title>
+  <link rel="stylesheet" href="../index.css" />
+  <link rel="stylesheet" href="passenger.css" />
+</head>
+<body>
+  <main class="auth-container">
+    <div class="auth-card">
+      <h1>Create Account</h1>
+      <p>Join SkyWings Airlines for seamless travel experiences.</p>
+
+      <form id="registerForm">
+        <label>
+          Full Name
+          <input type="text" name="name" required placeholder="John Doe" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required placeholder="john@example.com" />
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required placeholder="********" minlength="6" />
+        </label>
+
+        <button type="submit" class="btn-primary">Register</button>
+        <div class="message" id="registerMessage" aria-live="polite"></div>
+      </form>
+
+      <p class="note">Already have an account? <a href="login.html">Login here</a>.</p>
+    </div>
+  </main>
+
+  <script src="passenger.js"></script>
+</body>
+</html>

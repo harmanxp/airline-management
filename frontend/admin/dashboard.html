@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | SkyWings Airlines</title>
+  <link rel="stylesheet" href="../index.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="brand">
+      <h1>SkyWings Admin</h1>
+      <span id="adminName" class="admin-name"></span>
+    </div>
+    <div class="admin-actions">
+      <button id="logoutButton" class="btn-secondary">Logout</button>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+    <nav class="admin-sidebar" aria-label="Admin navigation">
+      <button class="tab-btn active" data-tab="flights">Flights</button>
+      <button class="tab-btn" data-tab="aircraft">Aircraft</button>
+      <button class="tab-btn" data-tab="users">Users</button>
+      <button class="tab-btn" data-tab="bookings">Bookings</button>
+      <button class="tab-btn" data-tab="crew">Crew</button>
+      <button class="tab-btn" data-tab="reports">Reports</button>
+    </nav>
+
+    <main class="admin-content">
+      <section class="tab" id="flights" aria-label="Flight Management">
+        <h2>Flight Management</h2>
+        <div class="section-row">
+          <form id="flightForm" class="card">
+            <h3>Add / Update Flight</h3>
+            <input type="hidden" name="id" value="" />
+            <label>Flight #<input name="flightNumber" required /></label>
+            <label>Origin<input name="origin" required /></label>
+            <label>Destination<input name="destination" required /></label>
+            <label>Departure<input name="departureTime" type="datetime-local" /></label>
+            <label>Arrival<input name="arrivalTime" type="datetime-local" /></label>
+            <label>Price<input name="price" type="number" min="0" /></label>
+            <label>Seats<input name="seats" type="number" min="0" /></label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Save Flight</button>
+              <button type="button" id="resetFlight" class="btn-secondary">Clear</button>
+            </div>
+            <p class="message" id="flightMessage"></p>
+          </form>
+
+          <div class="card" style="flex:1">
+            <h3>Flights</h3>
+            <div class="table-scroll">
+              <table class="admin-table" id="flightsTable">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Route</th>
+                    <th>Depart</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="aircraft" aria-label="Aircraft Management" hidden>
+        <h2>Aircraft & Fleet</h2>
+        <div class="section-row">
+          <form id="aircraftForm" class="card">
+            <h3>Add / Update Aircraft</h3>
+            <input type="hidden" name="id" value="" />
+            <label>Model<input name="model" required /></label>
+            <label>Registration<input name="registration" required /></label>
+            <label>Capacity<input name="capacity" type="number" min="0" /></label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Save Aircraft</button>
+              <button type="button" id="resetAircraft" class="btn-secondary">Clear</button>
+            </div>
+            <p class="message" id="aircraftMessage"></p>
+          </form>
+
+          <div class="card" style="flex:1">
+            <h3>Fleet</h3>
+            <div class="table-scroll">
+              <table class="admin-table" id="aircraftTable">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Reg</th>
+                    <th>Capacity</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="users" aria-label="User Management" hidden>
+        <h2>User Management</h2>
+        <div class="card">
+          <div class="table-scroll">
+            <table class="admin-table" id="usersTable">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Blocked</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="bookings" aria-label="Booking Management" hidden>
+        <h2>Bookings</h2>
+        <div class="card">
+          <div class="table-scroll">
+            <table class="admin-table" id="bookingsTable">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Flight</th>
+                  <th>Status</th>
+                  <th>Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="crew" aria-label="Crew Management" hidden>
+        <h2>Crew & Pilot Assignments</h2>
+        <div class="section-row">
+          <form id="crewForm" class="card">
+            <h3>Assign Crew</h3>
+            <label>Flight ID<input name="flightId" required /></label>
+            <label>Pilot ID<input name="pilotId" required /></label>
+            <label>Crew IDs (comma separated)<input name="crewIds" placeholder="u1,u2" /></label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Assign</button>
+              <button type="button" id="resetCrew" class="btn-secondary">Clear</button>
+            </div>
+            <p class="message" id="crewMessage"></p>
+          </form>
+
+          <div class="card" style="flex:1">
+            <h3>Assignments</h3>
+            <div class="table-scroll">
+              <table class="admin-table" id="crewTable">
+                <thead>
+                  <tr>
+                    <th>Flight</th>
+                    <th>Pilot</th>
+                    <th>Crew</th>
+                    <th>Assigned</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab" id="reports" aria-label="Reports & Analytics" hidden>
+        <h2>Reports</h2>
+        <div class="card">
+          <div class="report-grid">
+            <div class="report-card">
+              <h3>Total Flights</h3>
+              <p id="reportFlights">—</p>
+            </div>
+            <div class="report-card">
+              <h3>Total Bookings</h3>
+              <p id="reportBookings">—</p>
+            </div>
+            <div class="report-card">
+              <h3>Revenue</h3>
+              <p id="reportRevenue">—</p>
+            </div>
+            <div class="report-card">
+              <h3>Occupancy Rate</h3>
+              <p id="reportOccupancy">—</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Popular Routes</h3>
+            <ul id="reportRoutes" class="report-list"></ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
